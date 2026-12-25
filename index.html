@@ -39,9 +39,16 @@ footer{max-width:980px;margin:auto;padding:0 16px 32px;color:var(--mut);font-siz
       <div><label for="shippingCharged">Shipping charged to buyer (USD)</label><input id="shippingCharged" type="number" min="0" step="0.01" value="5.95"></div>
       <div><label for="shippingCost">Your shipping cost (USD)</label><input id="shippingCost" type="number" min="0" step="0.01" value="4.50"></div>
       <div><label for="productCost">Product / materials cost (USD)</label><input id="productCost" type="number" min="0" step="0.01" value="12.00"></div>
-      <div><label for="salesTax">Sales tax collected (USD, for processing-fee base)</label><input id="salesTax" type="number" min="0" step="0.01" value="0"></div>
-      <div><label for="country">Bank country (payment processing)</label><select id="country"><option value="US">US — 3% + $0.25</option><option value="GB">GB — 4% + £0.20</option><option value="CA">CA — 3% + $0.30</option><option value="AU">AU — 3% + $0.30</option></select></div>
+      <div><label for="salesTax">Sales tax collected (for processing-fee base)</label><input id="salesTax" type="number" min="0" step="0.01" value="0"></div>
+      <div><label for="giftWrap">Gift wrap / personalisation charged (in transaction-fee base)</label><input id="giftWrap" type="number" min="0" step="0.01" value="0"></div>
+      <div><label for="country">Bank country (payment processing)</label><select id="country"><option value="US">US — 3% + $0.25</option><option value="GB">GB — 4% + £0.20</option><option value="CA">CA — 3% + $0.25 domestic / 4% international</option><option value="AU">AU — 3% + 0.25 AUD domestic / 4% international</option></select></div>
+      <div><label for="orderType">Order type (only matters for AU / CA / NZ)</label><select id="orderType"><option value="domestic">Domestic order</option><option value="international">International order</option></select></div>
+      <div><label for="retailShippingCost">Retail postage price (only if using an Etsy label below)</label><input id="retailShippingCost" type="number" min="0" step="0.01" value="0"></div>
+      <div><label for="shippingCarrier">Etsy label carrier (discount from rates.json, “up to”)</label><select id="shippingCarrier"><option value="USPS">USPS — up to 30% off retail</option><option value="FedEx">FedEx — up to 35% off retail</option><option value="UPS">UPS — commercial rate (no single %)</option></select></div>
+      <div><label for="monthlyFixedCost">Monthly fixed cost (e.g. Etsy Plus $10 — amortised per sale)</label><input id="monthlyFixedCost" type="number" min="0" step="0.01" value="0"></div>
+      <div><label for="expectedSalesPerMonth">Expected sales per month (for amortising the above)</label><input id="expectedSalesPerMonth" type="number" min="0" step="1" value="0"></div>
     </div>
+    <label class="check"><input id="useEtsyLabel" type="checkbox"> Buy the label through Etsy (apply carrier discount to the retail postage price above)</label>
     <label class="check"><input id="listingPerSale" type="checkbox" checked> Charge $0.20 listing fee per sale (auto-renew model)</label>
     <label class="check"><input id="offsite" type="checkbox" checked> This sale came from Offsite Ads</label>
     <label class="check"><input id="over10k" type="checkbox"> Shop passed $10k trailing-365-day sales (Offsite Ads 12% instead of 15%)</label>

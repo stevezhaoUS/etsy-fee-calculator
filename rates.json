@@ -1,33 +1,811 @@
 {
-  "version": "2026-12-24",
-  "sources": [
-    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
-    "https://www.etsy.com/sell",
-    "https://www.etsy.com/legal/fees/"
-  ],
+  "version": "2026-12-24-v2",
+  "checked_date": "2026-12-24",
   "currency": "USD",
+  "base_currency_note": "Fixed amounts in payment_processing_by_country are in that bank account's local currency; the calculator treats entered price/shipping as amounts in that currency (US default).",
+  "sources": [
+    {
+      "name": "Etsy Fees & Payments Policy (last updated Oct 5, 2026)",
+      "url": "https://www.etsy.com/legal/fees/"
+    },
+    {
+      "name": "Etsy Help - What are the Fees and Taxes for Selling on Etsy?",
+      "url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+    },
+    {
+      "name": "Etsy Help - What are Payment Processing Fees for Selling on Etsy? (country table + deposit fees)",
+      "url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy"
+    },
+    {
+      "name": "Etsy Help - What is a Regulatory Operating Fee?",
+      "url": "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee"
+    },
+    {
+      "name": "Etsy Help - Etsy Fee Basics",
+      "url": "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics"
+    },
+    {
+      "name": "Etsy shipping label discounts (up-to figures; actual discount varies by service, zone, weight)",
+      "url": "https://help.etsy.com/hc/en-us/articles/360000344908"
+    }
+  ],
   "defaults": {
-    "listing_fee_per_listing": 0.20,
+    "listing_fee_per_listing_usd": 0.2,
+    "listing_fee_per_listing": 0.2,
+    "listing_expiry_days": 120,
     "transaction_fee_pct": 6.5,
     "payment_processing_pct": 3.0,
     "payment_processing_fixed": 0.25,
     "offsite_ads_pct": 15.0,
     "offsite_ads_pct_after_10k_trailing_365d": 12.0,
+    "offsite_ads_threshold_usd_trailing_365d": 10000,
+    "offsite_ads_cap_per_order_usd": 100.0,
     "offsite_ads_cap_per_order": 100.0,
+    "offsite_ads_click_window_days": 30,
     "currency_conversion_pct": 2.5,
     "etsy_ads_pct": 0.0
   },
   "payment_processing_by_country": {
-    "US": { "pct": 3.0, "fixed": 0.25, "note": "US bank account; verify against Etsy legal/fees for your bank country" },
-    "GB": { "pct": 4.0, "fixed": 0.20, "note": "GBP" },
-    "CA": { "pct": 3.0, "fixed": 0.30, "note": "CAD" },
-    "AU": { "pct": 3.0, "fixed": 0.30, "note": "AUD" },
-    "DE_EUR": { "pct": 3.0, "fixed": 0.30, "note": "EUR (illustrative — check current Etsy table)" }
+    "AR": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Argentina"
+    },
+    "AT": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Austria"
+    },
+    "BE": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Belgium"
+    },
+    "BR": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Brazil"
+    },
+    "BG": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Bulgaria"
+    },
+    "CL": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Chile"
+    },
+    "CN": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "China"
+    },
+    "HR": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Croatia"
+    },
+    "CY": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Cyprus"
+    },
+    "CZ": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Czech Republic"
+    },
+    "DK": {
+      "currency": "DKK",
+      "domestic": {
+        "pct": 4,
+        "fixed": 2.5
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Denmark"
+    },
+    "EG": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Egypt"
+    },
+    "EE": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Estonia"
+    },
+    "FI": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Finland"
+    },
+    "FR": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "France"
+    },
+    "GE": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Georgia"
+    },
+    "DE": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Germany"
+    },
+    "GR": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Greece"
+    },
+    "HK": {
+      "currency": "HKD",
+      "domestic": {
+        "pct": 4.4,
+        "fixed": 2.0
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Hong Kong"
+    },
+    "HU": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Hungary"
+    },
+    "IN": {
+      "currency": "INR",
+      "domestic": {
+        "pct": 5,
+        "fixed": 25
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "India"
+    },
+    "ID": {
+      "currency": "IDR",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 7000
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Indonesia"
+    },
+    "IE": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Ireland"
+    },
+    "IL": {
+      "currency": "ILS",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 2
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Israel"
+    },
+    "IT": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Italy"
+    },
+    "JP": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.0,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Japan"
+    },
+    "KZ": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Kazakhstan"
+    },
+    "LV": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Latvia"
+    },
+    "LT": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Lithuania"
+    },
+    "LU": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Luxembourg"
+    },
+    "MY": {
+      "currency": "MYR",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 2
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Malaysia"
+    },
+    "MT": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Malta"
+    },
+    "MX": {
+      "currency": "MXN",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 8
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Mexico"
+    },
+    "MA": {
+      "currency": "MAD",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 5
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Morocco"
+    },
+    "NL": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Netherlands"
+    },
+    "NO": {
+      "currency": "NOK",
+      "domestic": {
+        "pct": 4,
+        "fixed": 2.5
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Norway"
+    },
+    "PK": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Pakistan"
+    },
+    "PE": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Peru"
+    },
+    "PH": {
+      "currency": "PHP",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 25
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Philippines"
+    },
+    "PL": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Poland"
+    },
+    "PT": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Portugal"
+    },
+    "RO": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Romania"
+    },
+    "RS": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Serbia"
+    },
+    "SG": {
+      "currency": "SGD",
+      "domestic": {
+        "pct": 4.4,
+        "fixed": 0.35
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Singapore"
+    },
+    "SK": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Slovakia"
+    },
+    "SI": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Slovenia"
+    },
+    "ZA": {
+      "currency": "ZAR",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 8
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "South Africa"
+    },
+    "KR": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "South Korea"
+    },
+    "ES": {
+      "currency": "EUR",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Spain"
+    },
+    "SE": {
+      "currency": "SEK",
+      "domestic": {
+        "pct": 4,
+        "fixed": 3.0
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Sweden"
+    },
+    "CH": {
+      "currency": "CHF",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.5
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Switzerland"
+    },
+    "TH": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.0,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Thailand"
+    },
+    "TR": {
+      "currency": "TRY",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 14
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Turkiye"
+    },
+    "UA": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.0,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Ukraine"
+    },
+    "AE": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 6.5,
+        "fixed": 0.3
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "United Arab Emirates"
+    },
+    "GB": {
+      "currency": "GBP",
+      "domestic": {
+        "pct": 4,
+        "fixed": 0.2
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "United Kingdom"
+    },
+    "US": {
+      "currency": "USD",
+      "domestic": {
+        "pct": 3,
+        "fixed": 0.25
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "United States"
+    },
+    "VN": {
+      "currency": "VND",
+      "domestic": {
+        "pct": 4.5,
+        "fixed": 11500
+      },
+      "international": null,
+      "note": "Same rate for domestic and international orders.",
+      "name": "Vietnam"
+    },
+    "AU": {
+      "currency": "AUD",
+      "domestic": {
+        "pct": 3,
+        "fixed": 0.25
+      },
+      "international": {
+        "pct": 4,
+        "fixed": 0.25
+      },
+      "note": "Domestic = same-country order; international = order from another country (AU/CA/NZ only).",
+      "name": "Australia"
+    },
+    "CA": {
+      "currency": "CAD",
+      "domestic": {
+        "pct": 3,
+        "fixed": 0.25
+      },
+      "international": {
+        "pct": 4,
+        "fixed": 0.25
+      },
+      "note": "Domestic = same-country order; international = order from another country (AU/CA/NZ only).",
+      "name": "Canada"
+    },
+    "NZ": {
+      "currency": "NZD",
+      "domestic": {
+        "pct": 3,
+        "fixed": 0.3
+      },
+      "international": {
+        "pct": 4,
+        "fixed": 0.3
+      },
+      "note": "Domestic = same-country order; international = order from another country (AU/CA/NZ only).",
+      "name": "New Zealand"
+    }
+  },
+  "regulatory_operating_fee_pct_by_country": {
+    "CA": 0.5,
+    "FR": 1.14,
+    "HU": 1.97,
+    "IT": 0.8,
+    "IN": 0.05,
+    "ES": 0.88,
+    "TR": 1.67,
+    "GB": 0.48,
+    "VN": 1.24
+  },
+  "regulatory_operating_fee_note": "Only these 9 countries. Charged on item price + shipping charged + gift wrap/personalisation (excludes tax collected by Etsy). Subject to VAT where applicable. All other countries: 0.",
+  "deposit_fees_by_country": [
+    {
+      "country": "ID",
+      "currency": "IDR",
+      "deposit_minimum": 28000,
+      "fee_threshold": 1400000,
+      "deposit_fee": 28000
+    },
+    {
+      "country": "IL",
+      "currency": "ILS",
+      "deposit_minimum": 7,
+      "fee_threshold": 350,
+      "deposit_fee": 7
+    },
+    {
+      "country": "MY",
+      "currency": "MYR",
+      "deposit_minimum": 9,
+      "fee_threshold": 400,
+      "deposit_fee": 8
+    },
+    {
+      "country": "MX",
+      "currency": "MXN",
+      "deposit_minimum": 40,
+      "fee_threshold": 2000,
+      "deposit_fee": 40
+    },
+    {
+      "country": "MA",
+      "currency": "MAD",
+      "deposit_minimum": 20,
+      "fee_threshold": 1000,
+      "deposit_fee": 20
+    },
+    {
+      "country": "PH",
+      "currency": "PHP",
+      "deposit_minimum": 100,
+      "fee_threshold": 1000,
+      "deposit_fee": 100
+    },
+    {
+      "country": "ZA",
+      "currency": "ZAR",
+      "deposit_minimum": 35,
+      "fee_threshold": 1500,
+      "deposit_fee": 30
+    },
+    {
+      "country": "TR",
+      "currency": "TRY",
+      "deposit_minimum": 50,
+      "fee_threshold": 600,
+      "deposit_fee": 42
+    },
+    {
+      "country": "VN",
+      "currency": "VND",
+      "deposit_minimum": 45000,
+      "fee_threshold": 2300000,
+      "deposit_fee": 45000
+    }
+  ],
+  "deposit_fee_note": "Charged only when a payout is above deposit_minimum but below fee_threshold (9 countries). Not per-sale: amortise via monthlyFixedCost / expectedSalesPerMonth, or add manually.",
+  "shipping_labels": {
+    "USPS": {
+      "max_discount_pct_off_retail": 30,
+      "basis": "up_to",
+      "note": "Commercial rates via Etsy; actual discount varies by service, zone and weight. Priority Mail saves less than Ground Advantage."
+    },
+    "UPS": {
+      "max_discount_pct_off_retail": null,
+      "basis": "commercial_rate",
+      "note": "No single published % - Etsy sells commercial (non-retail) UPS rates; enter the actual label cost as shippingCost instead of relying on a %."
+    },
+    "FedEx": {
+      "max_discount_pct_off_retail": 35,
+      "basis": "up_to",
+      "note": "Up to 35% off FedEx retail; varies by service."
+    },
+    "note": "Calculator: only when input.useEtsyLabel AND input.retailShippingCost > 0 AND the carrier has a non-null max_discount_pct, effective shipping cost = retailShippingCost * (1 - pct/100). Otherwise input.shippingCost is used as-is. Ceiling estimate, not a quoted rate."
+  },
+  "optional": {
+    "etsy_plus": {
+      "monthly_usd": 10,
+      "includes_listing_credits_per_month": 15,
+      "includes_etsy_ads_credit_usd_per_month": 5,
+      "note": "Optional subscription. Amortise via input.monthlyFixedCost / input.expectedSalesPerMonth."
+    },
+    "etsy_ads": {
+      "min_daily_budget_usd": 1,
+      "initial_max_daily_budget_usd": 25,
+      "note": "On-site CPC ads; seller sets daily budget, charged per click, never above budget. Calculator models it as input.etsyAdsPct % of order base (custom estimate)."
+    },
+    "shop_setup_fee": {
+      "amount_usd": null,
+      "note": "One-time, varies by bank location, may be waived in promotions. Do not assume a fixed $15."
+    },
+    "square_manual_per_transaction_usd": 0.2,
+    "instant_transfer": {
+      "pct": 1.0,
+      "min_usd": 0.25,
+      "max_usd": 1.0,
+      "note": "US beta, when requested."
+    }
+  },
+  "formulas": {
+    "order_base": "price + shippingCharged + giftWrap (transaction / Offsite / currency-conversion base; US sales tax excluded)",
+    "processing_base": "order_base + salesTax",
+    "transaction_fee": "order_base * defaults.transaction_fee_pct / 100",
+    "payment_processing": "processing_base * pct / 100 + fixed, where pct/fixed come from payment_processing_by_country[input.country].domestic or .international (international falls back to domestic when null)",
+    "regulatory_operating_fee": "order_base * regulatory_operating_fee_pct_by_country[input.country] / 100, or 0 if country not listed",
+    "listing_fee": "defaults.listing_fee_per_listing when input.listingPerSale (auto-renew / multi-quantity model)",
+    "offsite_ads": "min(order_base * pct / 100, cap) when input.offsite; pct = after-10k rate if input.over10k else standard rate; cap = offsite_ads_cap_per_order_usd; only if order is an Attributed Order (click within 30 days)",
+    "currency_conversion": "order_base * defaults.currency_conversion_pct / 100 when input.currencyConversion (listing currency != payment-account currency)",
+    "etsy_ads": "order_base * input.etsyAdsPct / 100 (custom % estimate)",
+    "shipping_cost": "if input.useEtsyLabel and input.retailShippingCost > 0 and carrier discount is non-null: retailShippingCost * (1 - discount/100); else input.shippingCost",
+    "monthly_fixed_cost_per_sale": "input.monthlyFixedCost / input.expectedSalesPerMonth when both > 0 (e.g. Etsy Plus $10/mo)",
+    "net_profit": "order_base - transaction - processing - regulatory - listing - offsite - currencyConversion - etsyAds - shippingCost - productCost - monthlyFixedCostPerSale",
+    "margin_pct": "netProfit / order_base * 100 (0 when order_base is 0)"
   },
   "notes": [
-    "Transaction fee applies to item price + shipping charged + gift wrap (excludes sales tax in most summaries).",
-    "Payment processing applies to item price + shipping charged + sales tax collected.",
-    "Offsite Ads only when a sale came from Etsy's offsite ad network (30-day click window).",
-    "Listing fee is per listing / renewal, not per order unless auto-renew after a sale — use 'listing fee per sale' toggle to model renewal."
+    "Transaction fee applies to item price + shipping charged + gift wrap/personalisation (US: excludes sales tax; non-US: tax may be inside listing price).",
+    "Payment processing applies to item price + shipping charged + sales tax collected. Card type (credit/debit) does not change Etsy Payments rates - the rate is by bank-account country (domestic vs international only for AU, CA, NZ).",
+    "Offsite Ads: 15% until the shop reaches $10,000 trailing-365-day sales, then 12% for the lifetime of the shop (even if sales later fall). Opt-out allowed only while under $10,000.",
+    "Listing fee is per listing/renewal, not per order - use listingPerSale only for the auto-renew/multi-quantity model. Listings expire after 4 months.",
+    "VAT on seller fees varies by country and is not modelled - add it into monthlyFixedCost or productCost if it applies."
   ]
 }

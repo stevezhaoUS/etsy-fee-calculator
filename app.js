@@ -101,17 +101,56 @@ if (typeof document !== 'undefined') {
   const readInput = () => ({ price: num('price'), shippingCharged: num('shippingCharged'), giftWrap: num('giftWrap'), shippingCost: num('shippingCost'), retailShippingCost: num('retailShippingCost'), shippingCarrier: $('shippingCarrier').value, useEtsyLabel: $('useEtsyLabel').checked, productCost: num('productCost'), salesTax: num('salesTax'), country: $('country').value, orderType: $('orderType').value, listingPerSale: $('listingPerSale').checked, offsite: $('offsite').checked, over10k: $('over10k').checked, currencyConversion: $('currencyConversion').checked, etsyAdsPct: num('etsyAdsPct'), monthlyFixedCost: num('monthlyFixedCost'), expectedSalesPerMonth: num('expectedSalesPerMonth') });
   const money = n => (n < 0 ? '−$' : '$') + Math.abs(n).toFixed(2);
 
-  // local-only analytics
+  // Analytics: persistent visitor id + one visit per visitor per UTC day.
+  // Local events are the always-on source of truth for this browser; Plausible /
+  // Cloudflare (if configured in ETSY_CONFIG) give cross-device counts.
+  const CFG = window.ETSY_CONFIG || {};
   const KEY = 'etsyCalcEventsV1';
+  const VID_KEY = 'etsyCalcVisitorId', LAST_VISIT_KEY = 'etsyCalcLastVisitDay', LEAD_QUEUE_KEY = 'etsyCalcLeadQueue';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] } };
   const save = e => localStorage.setItem(KEY, JSON.stringify(e));
-  const track = type => { const e = load(); e.push({ ts: new Date().toISOString(), type, visitor: sessionStorage.getItem('etsyCalcVisitor') || (sessionStorage.setItem('etsyCalcVisitor', Math.random().toString(36).slice(2)), sessionStorage.getItem('etsyCalcVisitor')) }); save(e); renderKpis(); };
+  const getVisitorId = () => {
+    let id = localStorage.getItem(VID_KEY);
+    if (!id) { id = 'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem(VID_KEY, id); }
+    return id;
+  };
+  const utm = () => { const q = new URLSearchParams(location.search); return { utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '', referrer: document.referrer || '' }; };
+  const track = type => {
+    const e = load();
+    e.push({ ts: new Date().toISOString(), day: new Date().toISOString().slice(0, 10), type, visitor: getVisitorId(), ...utm() });
+    save(e);
+    if (typeof window.plausible === 'function') window.plausible(type, { props: { source: document.referrer || 'direct' } });
+    renderKpis();
+  };
+  const uniqVisitors = evts => new Set(evts.filter(x => x.type === 'visit').map(x => x.visitor)).size;
+  const rate = (n, d) => d ? (n / d * 100).toFixed(1) + '%' : '—';
   const renderKpis = () => {
-    const e = load(); const uniq = new Set(e.filter(x => x.type === 'visit').map(x => x.visitor)).size || (e.length ? 1 : 0);
-    const leads = e.filter(x => x.type === 'lead').length, pro = e.filter(x => x.type === 'pro_hook').length;
+    const e = load(), today = new Date().toISOString().slice(0, 10);
+    const t = e.filter(x => x.day === today);
+    const tu = uniqVisitors(t);
+    $('kpiTodayVisitors').textContent = tu;
+    $('kpiTodayLeads').textContent = t.filter(x => x.type === 'lead').length;
+    $('kpiTodayPro').textContent = t.filter(x => x.type === 'pro_hook' || x.type === 'pro_notify').length;
+    $('kpiTodayLeadRate').textContent = rate(t.filter(x => x.type === 'lead').length, tu);
+    const uniq = uniqVisitors(e);
     $('kpiVisitors').textContent = uniq; $('kpiEvents').textContent = e.length;
-    $('kpiLeadRate').textContent = uniq ? (leads / uniq * 100).toFixed(1) + '%' : '—';
-    $('kpiProRate').textContent = uniq ? (pro / uniq * 100).toFixed(1) + '%' : '—';
+    $('kpiLeadRate').textContent = rate(e.filter(x => x.type === 'lead').length, uniq);
+    $('kpiProRate').textContent = rate(e.filter(x => x.type === 'pro_hook' || x.type === 'pro_notify').length, uniq);
+    const parts = [];
+    parts.push(CFG.plausibleDomain ? 'Plausible: ' + CFG.plausibleDomain : 'Plausible: not set');
+    parts.push(CFG.cloudflareToken ? 'Cloudflare Web Analytics: on' : 'Cloudflare: not set');
+    parts.push(CFG.formspreeEndpoint ? 'Lead form: ' + CFG.formspreeEndpoint : 'Lead form: local queue only (set formspreeEndpoint)');
+    $('configStatus').textContent = 'Config — ' + parts.join(' · ') + '. Local panel above is today/all-time for this browser.';
+  };
+  const initAnalyticsSnippets = () => {
+    if (CFG.plausibleDomain && !document.querySelector('script[data-plausible]')) {
+      const s = document.createElement('script'); s.defer = true; s.dataset.plausible = '1';
+      s.src = 'https://plausible.io/js/script.js'; s.dataset.domain = CFG.plausibleDomain; document.head.appendChild(s);
+    }
+    if (CFG.cloudflareToken && !document.querySelector('script[data-cf-beacon]')) {
+      const s = document.createElement('script'); s.defer = true; s.dataset.cfBeacon = '1';
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.dataset.token = CFG.cloudflareToken; document.head.appendChild(s);
+    }
   };
 
   function recalc() {
@@ -122,9 +161,30 @@ if (typeof document !== 'undefined') {
     const target = num('targetMargin'); if (target > 0 && target < 100) $('breakeven').textContent = `Break-even finder: charge at least ${money(findBreakEven(input, RATES, target))} for the item to hit ${target}% net margin (shipping charged held at ${money(input.shippingCharged)}).`;
   }
   $('calc').addEventListener('submit', e => { e.preventDefault(); recalc(); track('calculate'); });
-  $('proHook').addEventListener('click', () => { track('pro_hook'); $('proNote').textContent = 'Noted — Pro hook click counted. (This is a validation hook; no checkout yet.)'; });
-  $('leadForm').addEventListener('submit', e => { e.preventDefault(); track('lead'); $('leadMsg').textContent = `Saved in this browser: ${$('email').value}. In production this posts to your email provider.`; });
-  $('exportCsv').addEventListener('click', () => { const rows = [['ts', 'type', 'visitor'], ...load().map(e => [e.ts, e.type, e.visitor])]; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' })); a.download = 'etsy-calc-7day.csv'; a.click(); });
-  $('resetData').addEventListener('click', () => { localStorage.removeItem(KEY); sessionStorage.removeItem('etsyCalcVisitor'); renderKpis(); });
-  track('visit'); recalc(); renderKpis();
+  $('proHook').addEventListener('click', () => { track('pro_hook'); $('proTeaser').hidden = false; $('proNote').textContent = 'Pro hook counted — preview revealed below.'; });
+  $('proNotify').addEventListener('click', () => { track('pro_notify'); $('proNote').textContent = 'Pro interest noted. Leave your email below and we will tell you at launch.'; document.getElementById('leadForm').scrollIntoView?.({ behavior: 'smooth' }); });
+  $('leadForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { $('leadMsg').textContent = 'Please enter a valid email.'; return; }
+    const payload = { email, ts: new Date().toISOString(), visitor: getVisitorId(), ...utm() };
+    if (CFG.formspreeEndpoint) {
+      try {
+        const r = await fetch(CFG.formspreeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, _replyto: email, source: payload.utm_source || 'direct', campaign: payload.utm_campaign || '' }) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        $('leadMsg').textContent = 'Sent — thank you, ' + email + '. Fee-change alerts are on.';
+      } catch { $('leadMsg').textContent = 'Send failed (check connection) — saved locally instead: ' + email; queueLead(payload); }
+    } else {
+      queueLead(payload);
+      $('leadMsg').textContent = 'Saved locally: ' + email + ' (add a Formspree endpoint in ETSY_CONFIG for cross-device capture).';
+    }
+    track('lead');
+  });
+  function queueLead(payload) { try { const q = JSON.parse(localStorage.getItem(LEAD_QUEUE_KEY)) || []; q.push(payload); localStorage.setItem(LEAD_QUEUE_KEY, JSON.stringify(q)); } catch {} }
+  $('exportCsv').addEventListener('click', () => { const rows = [['ts', 'day', 'type', 'visitor', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'referrer'], ...load().map(e => [e.ts, e.day || '', e.type, e.visitor, e.utm_source || '', e.utm_medium || '', e.utm_campaign || '', e.utm_content || '', e.referrer || ''])]; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n')], { type: 'text/csv' })); a.download = 'etsy-calc-7day.csv'; a.click(); });
+  $('resetData').addEventListener('click', () => { localStorage.removeItem(KEY); localStorage.removeItem(VID_KEY); localStorage.removeItem(LAST_VISIT_KEY); localStorage.removeItem(LEAD_QUEUE_KEY); renderKpis(); });
+  initAnalyticsSnippets();
+  // One visit per visitor per UTC day (reloads / tab reopens do not inflate uniques).
+  if (localStorage.getItem(LAST_VISIT_KEY) !== new Date().toISOString().slice(0, 10)) { localStorage.setItem(LAST_VISIT_KEY, new Date().toISOString().slice(0, 10)); track('visit'); } else { renderKpis(); }
+  recalc();
 }

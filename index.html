@@ -69,14 +69,20 @@ footer{max-width:980px;margin:auto;padding:0 16px 32px;color:var(--mut);font-siz
     <table id="breakdown"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody></tbody></table>
     <p class="mut" id="breakeven">—</p>
     <button class="ghost" id="proHook" type="button">Get the Pro pricing sheet — bulk &amp; multi-SKU margin planner →</button>
-    <div id="proNote" class="mut" style="margin-top:8px">Pro hook is counted locally in this demo build (no backend yet).</div>
+    <div id="proNote" class="mut" style="margin-top:8px">Pro hook counted. Reveal the Pro preview below.</div>
+    <div id="proTeaser" hidden style="margin-top:12px;border:1px dashed #f59e0b;border-radius:10px;padding:12px">
+      <b>Pro preview (not yet built)</b>
+      <p class="mut" style="margin:6px 0">Bulk / multi-SKU margin planner, saved pricing scenarios, and a one-click "minimum price for target margin" sheet. The 7-day test decides whether this gets built - your click is the vote.</p>
+      <button class="ghost" id="proNotify" type="button">Notify me when Pro launches</button>
+    </div>
   </section>
 
   <section class="card wide">
     <h2>Get fee-change alerts (free)</h2>
-    <p class="mut">Etsy changes rates more often than sellers check. Leave an email and we’ll send the next rate update — no spam, unsubscribe anytime. Stored in your browser in this $0 validation build.</p>
+    <p class="mut">Etsy changes rates more often than sellers check. Leave an email and we’ll send the next rate update — no spam, unsubscribe anytime. If a Formspree endpoint is configured it posts there (static, no server); until then it is queued in this browser and still counted below. No cookies, no tracking pixel.</p>
     <form id="leadForm" style="display:flex;gap:10px;flex-wrap:wrap">
       <input id="email" type="email" placeholder="you@example.com" required style="flex:1;min-width:220px" aria-label="Email">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <button class="primary" style="width:auto;margin:0" type="submit">Save my spot</button>
     </form>
     <p id="leadMsg" class="mut" role="status"></p>
@@ -86,11 +92,18 @@ footer{max-width:980px;margin:auto;padding:0 16px 32px;color:var(--mut);font-siz
     <h2>7-day validation dashboard (this browser)</h2>
     <p class="mut">Go / No-go: ≥300 unique visitors in 7 days AND (lead rate ≥5% OR Pro-hook click ≥10%). Deploy to Cloudflare Pages / Vercel and add a real analytics snippet (Plausible / Cloudflare Web Analytics) for cross-device counts — this local counter only proves the hooks fire.</p>
     <div class="kpis">
-      <div class="kpi">Unique visitors (local)<b id="kpiVisitors">0</b></div>
-      <div class="kpi">Lead rate (local)<b id="kpiLeadRate">—</b></div>
-      <div class="kpi">Pro-hook click rate (local)<b id="kpiProRate">—</b></div>
+      <div class="kpi">Today: unique visitors<b id="kpiTodayVisitors">0</b></div>
+      <div class="kpi">Today: leads<b id="kpiTodayLeads">0</b></div>
+      <div class="kpi">Today: Pro clicks<b id="kpiTodayPro">0</b></div>
+      <div class="kpi">Today: lead rate<b id="kpiTodayLeadRate">—</b></div>
+    </div>
+    <div class="kpis" style="margin-top:10px">
+      <div class="kpi">All-time: unique visitors<b id="kpiVisitors">0</b></div>
+      <div class="kpi">All-time: lead rate<b id="kpiLeadRate">—</b></div>
+      <div class="kpi">All-time: Pro-hook rate<b id="kpiProRate">—</b></div>
       <div class="kpi">Events logged<b id="kpiEvents">0</b></div>
     </div>
+    <p class="mut" id="configStatus">Analytics config: loading...</p>
     <button class="primary" id="exportCsv" type="button">Download 7-day events CSV</button>
     <button class="ghost" id="resetData" type="button">Reset local demo data</button>
   </section>
@@ -98,6 +111,15 @@ footer{max-width:980px;margin:auto;padding:0 16px 32px;color:var(--mut);font-siz
 <footer>
   <p>Not affiliated with Etsy, Inc. Fees are estimates from <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy Help</a> and the <a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">legal fee table</a>; always confirm for your bank country. Rates live in <code>rates.json</code> — adjust data, not code.</p>
 </footer>
+<script>
+/* EDIT THESE THREE VALUES (no build step). Leave blank = local-only fallback. */
+window.ETSY_CONFIG = {
+  canonicalUrl: "https://stevezhaoUS.github.io/etsy-fee-calculator/",
+  formspreeEndpoint: "",            // e.g. "https://formspree.io/f/xxxxxxxx" (free static form, no server)
+  plausibleDomain: "",              // e.g. "stevezhaoUS.github.io" (privacy-friendly, no cookies)
+  cloudflareToken: ""               // Cloudflare Web Analytics token (alternative to Plausible)
+};
+</script>
 <script src="app.js"></script>
 </body>
 </html>

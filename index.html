@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Fee &amp; Profit Calculator — Free</title>
+<meta name="description" content="Free Etsy profit calculator: listing, 6.5% transaction, payment processing, Offsite Ads, shipping cost and product cost stacked into one net profit number. Plus a break-even price finder.">
+<style>
+:root{--bg:#fdf8f2;--card:#fff;--ink:#1f2430;--mut:#6b7280;--line:#e8ded2;--accent:#f1641e;--accent2:#0f766e;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:28px 16px 8px;max-width:980px;margin:auto}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.1;margin:0 0 8px}p.lead{color:var(--mut);max-width:680px;margin:0}
+main{max-width:980px;margin:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 12px;font-size:19px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:9px;font:inherit;background:#fff}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px} .check input{width:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.result{font-size:34px;font-weight:800;margin:4px 0} .neg{color:var(--bad)} .pos{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px 4px;border-bottom:1px solid #f0e9df;text-align:right} td:first-child,th:first-child{text-align:left}
+.mut{color:var(--mut);font-size:13px} button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.primary{background:var(--accent);color:#fff;width:100%;margin-top:16px} .ghost{background:#fff1e6;color:#9a3412;border:1px solid #fed7aa;width:100%;margin-top:10px}
+section.wide{grid-column:1/-1} .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{font-size:20px;display:block}
+footer{max-width:980px;margin:auto;padding:0 16px 32px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Etsy Fee &amp; Profit Calculator</h1>
+  <p class="lead">Stack every Etsy fee — listing, transaction, payment processing, Offsite Ads, shipping and product cost — into one honest net profit. Free, no signup, no server. Rates from <span id="rates-version">rates.json</span>.</p>
+</header>
+<main>
+  <form class="card" id="calc" autocomplete="off">
+    <h2>Your listing</h2>
+    <div class="grid2">
+      <div><label for="price">Item price (USD)</label><input id="price" type="number" min="0" step="0.01" value="49.99" required></div>
+      <div><label for="shippingCharged">Shipping charged to buyer (USD)</label><input id="shippingCharged" type="number" min="0" step="0.01" value="5.95"></div>
+      <div><label for="shippingCost">Your shipping cost (USD)</label><input id="shippingCost" type="number" min="0" step="0.01" value="4.50"></div>
+      <div><label for="productCost">Product / materials cost (USD)</label><input id="productCost" type="number" min="0" step="0.01" value="12.00"></div>
+      <div><label for="salesTax">Sales tax collected (USD, for processing-fee base)</label><input id="salesTax" type="number" min="0" step="0.01" value="0"></div>
+      <div><label for="country">Bank country (payment processing)</label><select id="country"><option value="US">US — 3% + $0.25</option><option value="GB">GB — 4% + £0.20</option><option value="CA">CA — 3% + $0.30</option><option value="AU">AU — 3% + $0.30</option></select></div>
+    </div>
+    <label class="check"><input id="listingPerSale" type="checkbox" checked> Charge $0.20 listing fee per sale (auto-renew model)</label>
+    <label class="check"><input id="offsite" type="checkbox" checked> This sale came from Offsite Ads</label>
+    <label class="check"><input id="over10k" type="checkbox"> Shop passed $10k trailing-365-day sales (Offsite Ads 12% instead of 15%)</label>
+    <label class="check"><input id="currencyConversion" type="checkbox"> Currency conversion (list currency ≠ payment-account currency, 2.5%)</label>
+    <div class="grid2">
+      <div><label for="etsyAdsPct">Etsy Ads spend (% of item+shipping, custom)</label><input id="etsyAdsPct" type="number" min="0" max="50" step="0.1" value="0"></div>
+      <div><label for="targetMargin">Target net margin for break-even finder (%)</label><input id="targetMargin" type="number" min="0" max="90" step="1" value="30"></div>
+    </div>
+    <button class="primary" type="submit">Calculate profit</button>
+  </form>
+
+  <section class="card" aria-live="polite">
+    <h2>Result</h2>
+    <div class="mut">Net profit per sale</div>
+    <div class="result" id="netProfit">—</div>
+    <div id="marginLine" class="mut">—</div>
+    <table id="breakdown"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody></tbody></table>
+    <p class="mut" id="breakeven">—</p>
+    <button class="ghost" id="proHook" type="button">Get the Pro pricing sheet — bulk &amp; multi-SKU margin planner →</button>
+    <div id="proNote" class="mut" style="margin-top:8px">Pro hook is counted locally in this demo build (no backend yet).</div>
+  </section>
+
+  <section class="card wide">
+    <h2>Get fee-change alerts (free)</h2>
+    <p class="mut">Etsy changes rates more often than sellers check. Leave an email and we’ll send the next rate update — no spam, unsubscribe anytime. Stored in your browser in this $0 validation build.</p>
+    <form id="leadForm" style="display:flex;gap:10px;flex-wrap:wrap">
+      <input id="email" type="email" placeholder="you@example.com" required style="flex:1;min-width:220px" aria-label="Email">
+      <button class="primary" style="width:auto;margin:0" type="submit">Save my spot</button>
+    </form>
+    <p id="leadMsg" class="mut" role="status"></p>
+  </section>
+
+  <section class="card wide">
+    <h2>7-day validation dashboard (this browser)</h2>
+    <p class="mut">Go / No-go: ≥300 unique visitors in 7 days AND (lead rate ≥5% OR Pro-hook click ≥10%). Deploy to Cloudflare Pages / Vercel and add a real analytics snippet (Plausible / Cloudflare Web Analytics) for cross-device counts — this local counter only proves the hooks fire.</p>
+    <div class="kpis">
+      <div class="kpi">Unique visitors (local)<b id="kpiVisitors">0</b></div>
+      <div class="kpi">Lead rate (local)<b id="kpiLeadRate">—</b></div>
+      <div class="kpi">Pro-hook click rate (local)<b id="kpiProRate">—</b></div>
+      <div class="kpi">Events logged<b id="kpiEvents">0</b></div>
+    </div>
+    <button class="primary" id="exportCsv" type="button">Download 7-day events CSV</button>
+    <button class="ghost" id="resetData" type="button">Reset local demo data</button>
+  </section>
+</main>
+<footer>
+  <p>Not affiliated with Etsy, Inc. Fees are estimates from <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy Help</a> and the <a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">legal fee table</a>; always confirm for your bank country. Rates live in <code>rates.json</code> — adjust data, not code.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

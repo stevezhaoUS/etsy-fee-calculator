@@ -1,0 +1,33 @@
+{
+  "version": "2026-12-24",
+  "sources": [
+    "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+    "https://www.etsy.com/sell",
+    "https://www.etsy.com/legal/fees/"
+  ],
+  "currency": "USD",
+  "defaults": {
+    "listing_fee_per_listing": 0.20,
+    "transaction_fee_pct": 6.5,
+    "payment_processing_pct": 3.0,
+    "payment_processing_fixed": 0.25,
+    "offsite_ads_pct": 15.0,
+    "offsite_ads_pct_after_10k_trailing_365d": 12.0,
+    "offsite_ads_cap_per_order": 100.0,
+    "currency_conversion_pct": 2.5,
+    "etsy_ads_pct": 0.0
+  },
+  "payment_processing_by_country": {
+    "US": { "pct": 3.0, "fixed": 0.25, "note": "US bank account; verify against Etsy legal/fees for your bank country" },
+    "GB": { "pct": 4.0, "fixed": 0.20, "note": "GBP" },
+    "CA": { "pct": 3.0, "fixed": 0.30, "note": "CAD" },
+    "AU": { "pct": 3.0, "fixed": 0.30, "note": "AUD" },
+    "DE_EUR": { "pct": 3.0, "fixed": 0.30, "note": "EUR (illustrative — check current Etsy table)" }
+  },
+  "notes": [
+    "Transaction fee applies to item price + shipping charged + gift wrap (excludes sales tax in most summaries).",
+    "Payment processing applies to item price + shipping charged + sales tax collected.",
+    "Offsite Ads only when a sale came from Etsy's offsite ad network (30-day click window).",
+    "Listing fee is per listing / renewal, not per order unless auto-renew after a sale — use 'listing fee per sale' toggle to model renewal."
+  ]
+}

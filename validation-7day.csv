@@ -1,0 +1,9 @@
+day,date,unique_visitors,leads,lead_rate_pct,pro_hook_clicks,pro_hook_click_rate_pct,source_notes
+0,2026-12-24,0,0,,0,,Day 0: page built + tested locally; deploy pending push approval
+1,,,,,,,r/Etsy pin (replace URL in post draft)
+2,,,,,,, 
+3,,,,,,, 
+4,,,,,,, 
+5,,,,,,, 
+6,,,,,,, 
+7,,,,,,,Go/No-go: >=300 visitors AND (lead >=5% OR pro-hook >=10%)
